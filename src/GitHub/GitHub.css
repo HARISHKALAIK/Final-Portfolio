@@ -1,0 +1,595 @@
+/* =========================================
+   GITHUB ACTIVITY PAGE
+========================================= */
+
+.gh {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  padding: 130px 6% 100px;
+  overflow: hidden;
+}
+
+.gh > * {
+  max-width: 1250px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.gh-dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* =========================
+   TOP: PROFILE + STATS
+========================= */
+
+.gh-top {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.gh-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 34px 28px;
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  box-shadow: 0 18px 40px var(--shadow);
+}
+
+.gh-avatar {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  margin-bottom: 18px;
+}
+
+.gh-avatar::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px dashed var(--accent);
+  animation: hk-spin 14s linear infinite;
+}
+
+.gh-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--ink);
+}
+
+.gh-profile h3 {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.gh-login {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.gh-bio {
+  margin-top: 12px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.gh-facts {
+  list-style: none;
+  margin: 18px 0 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.gh-facts li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.gh-facts strong {
+  color: var(--text);
+}
+
+.gh-facts svg {
+  color: var(--accent);
+}
+
+.gh-follow {
+  margin-top: auto;
+}
+
+.gh-right {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.gh-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.gh-stat {
+  position: relative;
+  padding: 24px 20px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  overflow: hidden;
+  transition: transform 0.45s var(--ease-out), border-color 0.3s, box-shadow 0.45s,
+    opacity 0.9s var(--ease-out);
+}
+
+.gh-stat:hover {
+  transform: translateY(-5px);
+  border-color: var(--ink);
+  box-shadow: 0 18px 36px var(--shadow-strong);
+}
+
+.gh-stat-icon {
+  font-size: 22px;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+.gh-stat strong {
+  display: block;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.gh-stat > span {
+  display: block;
+  margin-top: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+
+/* Languages */
+.gh-langs {
+  flex: 1;
+  padding: 26px 28px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+}
+
+.gh-langs-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.gh-langs-head h4 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.gh-langs-head small {
+  font-size: 12.5px;
+  color: var(--subtle);
+}
+
+.gh-lang-bar {
+  display: flex;
+  height: 14px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--line-soft);
+  gap: 2px;
+}
+
+.gh-lang-bar span {
+  width: 0;
+  transition: width 1.2s var(--ease-out);
+  transition-delay: calc(var(--i) * 120ms + 300ms);
+}
+
+.gh-langs.is-visible .gh-lang-bar span {
+  width: var(--w);
+}
+
+.gh-lang-legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 18px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.gh-lang-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gh-lang-legend em {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--subtle);
+}
+
+/* =========================
+   REPOSITORIES
+========================= */
+
+.gh-repos-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 80px;
+}
+
+.gh-repos-head h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800;
+}
+
+.gh-repos-head h3 span {
+  padding: 2px 12px;
+  border-radius: 20px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 15px;
+}
+
+.gh-controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.gh-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  height: 46px;
+  min-width: 260px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--subtle);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.gh-search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.gh-search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.gh-sort {
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gh-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0 28px;
+}
+
+.gh-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 30px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-out);
+}
+
+.gh-filter:hover {
+  border-color: var(--ink);
+  color: var(--text);
+}
+
+.gh-filter.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-ink);
+}
+
+.gh-repos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.gh-repo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  color: var(--text);
+  text-decoration: none;
+  animation: hk-fadeUp 0.6s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+  transition: transform 0.45s var(--ease-out), border-color 0.3s, box-shadow 0.45s;
+}
+
+.gh-repo:hover {
+  transform: translateY(-6px);
+  border-color: var(--ink);
+  box-shadow: 0 20px 40px var(--shadow-strong);
+}
+
+.gh-repo-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gh-repo-icon {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.gh-repo-top h4 {
+  flex: 1;
+  font-size: 16.5px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gh-repo-ext {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--subtle);
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition: opacity 0.3s, transform 0.35s var(--ease-out);
+}
+
+.gh-repo:hover .gh-repo-ext {
+  opacity: 1;
+  transform: none;
+}
+
+.gh-repo p {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.gh-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gh-topics span {
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.gh-repo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 13px;
+  color: var(--subtle);
+}
+
+.gh-repo-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gh-updated {
+  margin-left: auto;
+}
+
+.gh-empty {
+  padding: 50px 0;
+  text-align: center;
+  color: var(--subtle);
+}
+
+/* =========================
+   ERROR
+========================= */
+
+.gh-error {
+  max-width: 560px;
+  padding: 44px 30px;
+  border-radius: 24px;
+  border: 1.5px dashed var(--line);
+  background: var(--surface);
+  text-align: center;
+}
+
+.gh-error-icon {
+  font-size: 54px;
+  color: var(--subtle);
+  margin-bottom: 14px;
+}
+
+.gh-error h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.gh-error p {
+  color: var(--muted);
+}
+
+.gh-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+/* =========================
+   SKELETONS
+========================= */
+
+.gh-skeleton {
+  pointer-events: none;
+}
+
+.sk {
+  display: block;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--line-soft) 25%, var(--line) 50%, var(--line-soft) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+.sk-avatar {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  margin-bottom: 18px;
+}
+
+.sk-title {
+  width: 60%;
+  height: 22px;
+  margin-bottom: 12px;
+}
+
+.sk-line {
+  width: 100%;
+  height: 12px;
+  margin-bottom: 8px;
+}
+
+.sk-line.short {
+  width: 70%;
+}
+
+.sk-meta {
+  width: 50%;
+  height: 12px;
+  margin-top: 10px;
+}
+
+.gh-top .gh-skeleton.gh-profile {
+  min-height: 380px;
+}
+
+.gh-top + .gh-repos {
+  margin-top: 60px;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1100px) {
+  .gh-top {
+    grid-template-columns: 1fr;
+  }
+
+  .gh-repos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .gh {
+    padding: 110px 5% 80px;
+  }
+
+  .gh-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gh-repos {
+    grid-template-columns: 1fr;
+  }
+
+  .gh-controls,
+  .gh-search {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .gh-sort {
+    width: 100%;
+  }
+
+  .gh-stat strong {
+    font-size: 28px;
+  }
+}

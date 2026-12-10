@@ -6,37 +6,69 @@
   margin-top: 40px;
   width: 100%;
   min-height: 100vh;
-  background: #fff;
-  color: #000;
-  padding: 70px 6%;
-  font-family: sans-serif;
-  box-sizing: border-box;
+  background: var(--bg);
+  color: var(--text);
+  padding: 90px 6%;
   overflow: hidden;
 }
 
 /* =========================
-   HEADING
+   MARQUEE
 ========================= */
 
-.skills-header {
-  text-align: center;
-  margin-bottom: 60px;
-  animation: fadeDown 0.9s ease forwards;
+.skills-marquee {
+  position: relative;
+  overflow: hidden;
+  margin: 0 -6% 60px;
+  padding: 18px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  /* fades the edges via alpha mask – background stays white */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 
-.skills-header h1 {
-  font-size: 48px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  color: #000;
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
 }
 
-.skills-heading-line {
-  width: 90px;
-  height: 4px;
-  background: #000;
-  margin: 15px auto;
-  border-radius: 20px;
+.skills-marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 22px;
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--text-2);
+}
+
+.marquee-item .skill-svg {
+  width: 28px;
+  height: 28px;
+}
+
+.marquee-item img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.marquee-sep {
+  margin-left: 22px;
+  color: var(--accent);
+  font-size: 14px;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 /* =========================
@@ -48,6 +80,8 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 24px;
+  max-width: 1300px;
+  margin: 0 auto;
 }
 
 /* =========================
@@ -57,32 +91,41 @@
 .skill-card {
   width: 160px;
   height: 160px;
-
-  background: #fff;
-  border: 1.5px solid #ddd;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
   border-radius: 20px;
-
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-
   padding: 20px 16px;
   cursor: pointer;
-  box-sizing: border-box;
   position: relative;
   overflow: hidden;
-
-  animation: fadeUp 0.6s ease forwards;
-  opacity: 0;
-
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .skill-card:hover {
-  transform: translateY(-8px) scale(1.05);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
-  border-color: #aaa;
+  box-shadow: 0 18px 40px var(--shadow-strong);
+  border-color: var(--ink);
+}
+
+/* Spotlight that follows the mouse */
+.skill-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    180px circle at var(--mx, 50%) var(--my, 50%),
+    var(--accent-soft),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+
+.skill-card:hover::before {
+  opacity: 1;
 }
 
 /* =========================
@@ -92,24 +135,23 @@
 .skill-icon {
   width: 72px;
   height: 72px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   margin-bottom: 14px;
-
-  transition: transform 0.3s ease;
+  transform: translateZ(30px);
+  transition: transform 0.4s var(--ease-out);
 }
 
-.skill-icon img {
+.skill-icon img,
+.skill-icon .skill-svg {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
 .skill-card:hover .skill-icon {
-  transform: scale(1.15) rotate(5deg);
+  transform: translateZ(40px) scale(1.15) rotate(6deg);
 }
 
 /* =========================
@@ -121,14 +163,11 @@
   font-size: 14px;
   font-weight: 700;
   text-align: center;
-  color: #111;
-  transition: color 0.3s ease;
+  color: var(--text-2);
+  transform: translateZ(20px);
 }
 
-/* =========================
-   BOTTOM ACCENT LINE
-========================= */
-
+/* Bottom accent line */
 .skill-card::after {
   content: "";
   position: absolute;
@@ -137,39 +176,13 @@
   transform: translateX(-50%);
   width: 0;
   height: 3px;
-  background: #000;
+  background: var(--accent);
   border-radius: 10px 10px 0 0;
   transition: width 0.35s ease;
 }
 
 .skill-card:hover::after {
   width: 60%;
-}
-
-/* =========================
-   ANIMATIONS
-========================= */
-
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeDown {
-  from {
-    opacity: 0;
-    transform: translateY(-30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 /* =========================
@@ -194,19 +207,29 @@
 
 @media (max-width: 600px) {
   .skills {
-    padding: 60px 5%;
+    padding: 70px 5%;
   }
 
-  .skills-header h1 {
-    font-size: 36px;
+  .skills-marquee {
+    margin: 0 -5% 45px;
+    padding: 14px 0;
+  }
+
+  .marquee-item {
+    font-size: 16px;
+    padding: 0 14px;
   }
 
   .skills-grid {
     gap: 14px;
   }
 
-  .skill-card {
+  .skills-grid > .reveal {
     width: calc(50% - 7px);
+  }
+
+  .skill-card {
+    width: 100%;
     height: 140px;
   }
 

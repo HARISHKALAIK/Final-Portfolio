@@ -1,0 +1,61 @@
+.theme-toggle {
+  position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s, background 0.3s;
+}
+
+.theme-toggle:hover {
+  transform: rotate(-12deg) scale(1.06);
+  box-shadow: 0 8px 20px var(--shadow-strong);
+}
+
+.theme-toggle:active {
+  transform: scale(0.92);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.theme-icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  transition: transform 0.6s var(--ease-out), opacity 0.4s;
+}
+
+.theme-icon.sun {
+  color: #f59e0b;
+}
+
+/* Light mode → show moon (click for dark). Dark mode → show sun. */
+.theme-icon.sun {
+  transform: translateY(120%) rotate(90deg);
+  opacity: 0;
+}
+
+.theme-icon.moon {
+  transform: none;
+  opacity: 1;
+}
+
+.theme-toggle.is-dark .theme-icon.sun {
+  transform: none;
+  opacity: 1;
+}
+
+.theme-toggle.is-dark .theme-icon.moon {
+  transform: translateY(-120%) rotate(-90deg);
+  opacity: 0;
+}
